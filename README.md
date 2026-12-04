@@ -38,6 +38,23 @@ The full presenter walkthrough is in [DEMO.md](DEMO.md). The security review is 
 | **Analyst workflow** | Case queue (held cases first), claim → confirm fraud / false alarm, full reasons, score against thresholds |
 | **Accountable** | API keys with roles, rate limits, and a tamper-evident hash-chained audit log of every decision and action |
 
+## Screenshots
+
+<table>
+  <tr>
+    <td width="50%"><b>Sign in</b><br><img src="screenshots/login.png" alt="Sign-in page"></td>
+    <td width="50%"><b>Transactions</b><br><img src="screenshots/transactions.png" alt="Transactions with scores and decisions"></td>
+  </tr>
+  <tr>
+    <td><b>Case queue</b><br><img src="screenshots/cases.png" alt="Analyst case queue"></td>
+    <td><b>Customer alerts and replies</b><br><img src="screenshots/alerts-reply.png" alt="Customer alerts and replies"></td>
+  </tr>
+  <tr>
+    <td><b>Mule suspects</b><br><img src="screenshots/mules.png" alt="Mule suspects view"></td>
+    <td><b>Overview</b><br><img src="screenshots/overview.png" alt="Overview dashboard"></td>
+  </tr>
+</table>
+
 ## Results (simulated data, unseen seeds, time-based test split)
 
 | Configuration | Fraud caught | Honest transactions flagged | Precision |
@@ -53,7 +70,14 @@ The full presenter walkthrough is in [DEMO.md](DEMO.md). The security review is 
 | Mule burst | 51 % (the rest found afterwards by the mule-suspects view) | 15 % |
 | Account-takeover fan-out | 7 % ← honest weak spot | 0 % |
 
-The thresholds are dials. `reports/ml_results.md` has the full trade-off table, ROC AUC (rules 0.82, ML 0.91,
+<table>
+  <tr>
+    <td width="50%"><img src="reports/recall_by_scenario.png" alt="Fraud caught per scenario"></td>
+    <td width="50%"><img src="reports/recall_vs_false_alarms.png" alt="Fraud caught vs false alarms"></td>
+  </tr>
+</table>
+
+The thresholds are dials. [reports/ml_results.md](reports/ml_results.md) has the full trade-off table, ROC AUC (rules 0.82, ML 0.91,
 hybrid 0.89) and how the evaluation was kept honest: there is a time split, the thresholds were fixed before testing,
 and the reported numbers come from seeds we had not looked at, after a first run that failed and was fixed.
 
