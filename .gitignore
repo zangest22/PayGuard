@@ -6,3 +6,4 @@ __pycache__/
 *.db
 models/
 web/node_modules/
+!demo.db
