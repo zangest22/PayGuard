@@ -1,0 +1,17 @@
+# Exact versions the test suite passed with (Sprint 5). Install with: pip install -r requirements.lock
+
+fastapi==0.165.0
+starlette==1.7.0
+sqlalchemy==2.1.9
+uvicorn==0.54.0
+pydantic==2.13.5
+pydantic-core==2.46.5
+pytest==9.1.1
+httpx==0.28.1
+scikit-learn==1.9.1
+joblib==1.6.0
+numpy==2.5.3
+scipy==1.18.1
+matplotlib==3.11.2
+streamlit==1.67.0
+pandas==3.0.5

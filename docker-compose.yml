@@ -1,0 +1,20 @@
+# PostgreSQL for PayGuard. Not tested in the build environment: only SQLite was run there.
+# Usage:
+#   docker compose up -d
+#   pip install "psycopg[binary]"
+#   export DATABASE_URL=postgresql+psycopg://payguard:change-me@localhost:5432/payguard
+#   python -m payguard.manage create-key --name first-admin --role admin
+#   uvicorn payguard.api:app          # keep to ONE worker (state and rate limits are per process)
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: payguard
+      POSTGRES_PASSWORD: change-me      # change this, and keep real passwords out of git
+      POSTGRES_DB: payguard
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+volumes:
+  pgdata:
