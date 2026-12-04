@@ -4,6 +4,5 @@ __pycache__/
 .env
 .pytest_cache/
 *.db
-models/
 web/node_modules/
 !demo.db
